@@ -191,7 +191,18 @@ body {
     font-weight: bold;
 }
 
+.add-to-cart img {
+    width: 18px;
+    height: 18px;
+}
 
+.add-to-cart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+}
 
 .cart-section {
     align-self: start;

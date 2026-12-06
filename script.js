@@ -98,53 +98,58 @@ function renderProducts() {
 
 
             ${
-                quantity === 0
+                
+quantity === 0
 
-                ?
+    ? `
+        <button
+            type="button"
+            class="add-cart-button"
+            data-action="add"
+            data-index="${index}"
+            aria-label="Add ${product.name} to cart"
+        >
+            <img
+                src="./assets/images/icon-add-to-cart.svg"
+                alt=""
+            >
+            Add to Cart
+        </button>
+    `
 
-                `
-                <button
-                    class="add-cart-button"
-                    data-action="add"
-                    data-index="${index}"
-                    aria-label="Add ${product.name} to cart"
+    : `
+        <div class="quantity-controls">
+
+            <button
+                type="button"
+                data-action="decrease"
+                data-index="${index}"
+                aria-label="Decrease ${product.name} quantity"
+            >
+                <img
+                    src="./assets/images/icon-decrement-quantity.svg"
+                    alt=""
                 >
+            </button>
 
-                    <span class="cart-icon" aria-hidden="true">🛒</span>
+            <span class="quantity-value">
+                ${quantity}
+            </span>
 
-                    Add to Cart
+            <button
+                type="button"
+                data-action="increase"
+                data-index="${index}"
+                aria-label="Increase ${product.name} quantity"
+            >
+                <img
+                    src="./assets/images/icon-increment-quantity.svg"
+                    alt=""
+                >
+            </button>
 
-                </button>
-                `
-
-                :
-
-                `
-                <div class="quantity-controls">
-
-                    <button
-                        type="button"
-                        data-action="decrease"
-                        data-index="${index}"
-                        aria-label="Decrease ${product.name} quantity"
-                    >
-                        −
-                    </button>
-
-                    <span class="quantity-value">
-                        ${quantity}
-                    </span>
-
-                    <button
-                        type="button"
-                        data-action="increase"
-                        data-index="${index}"
-                        aria-label="Increase ${product.name} quantity"
-                    >
-                        +
-                    </button>
-
-                </div>
+        </div>
+    
                 `
 
             }
