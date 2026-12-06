@@ -1,29 +1,21 @@
 
 const productsContainer = document.getElementById("products-container");
-
 const cartItemsContainer = document.getElementById("cart-items");
-
 const cartCount = document.getElementById("cart-count");
 
 const emptyCart = document.getElementById("empty-cart");
-
 const cartSummary = document.getElementById("cart-summary");
-
 const orderTotal = document.getElementById("order-total");
 
 const confirmButton = document.getElementById("confirm-order");
 
 const confirmationDialog = document.getElementById("confirmation-dialog");
-
 const confirmationItems = document.getElementById("confirmation-items");
-
 const confirmationTotal = document.getElementById("confirmation-total");
 
 const newOrderButton = document.getElementById("new-order");
 
-
 let products = [];
-
 let cart = {};
 
 
@@ -41,7 +33,6 @@ async function loadProducts() {
         products = await response.json();
 
         renderProducts();
-
         renderCart();
 
     } catch (error) {
@@ -54,6 +45,7 @@ async function loadProducts() {
     }
 
 }
+
 
 function renderProducts() {
 
@@ -98,60 +90,68 @@ function renderProducts() {
 
 
             ${
-                
-quantity === 0
+                quantity === 0
 
-    ? `
-        <button
-            type="button"
-            class="add-cart-button"
-            data-action="add"
-            data-index="${index}"
-            aria-label="Add ${product.name} to cart"
-        >
-            <img
-                src="./assets/images/icon-add-to-cart.svg"
-                alt=""
-            >
-            Add to Cart
-        </button>
-    `
+                ? `
+                    <button
+                        type="button"
+                        class="add-cart-button"
+                        data-action="add"
+                        data-index="${index}"
+                        aria-label="Add ${product.name} to cart"
+                    >
 
-    : `
-        <div class="quantity-controls">
+                        <img
+                            src="/assets/images/icon-add-to-cart.svg"
+                            alt=""
+                        >
 
-            <button
-                type="button"
-                data-action="decrease"
-                data-index="${index}"
-                aria-label="Decrease ${product.name} quantity"
-            >
-                <img
-                    src="./assets/images/icon-decrement-quantity.svg"
-                    alt=""
-                >
-            </button>
+                        Add to Cart
 
-            <span class="quantity-value">
-                ${quantity}
-            </span>
-
-            <button
-                type="button"
-                data-action="increase"
-                data-index="${index}"
-                aria-label="Increase ${product.name} quantity"
-            >
-                <img
-                    src="./assets/images/icon-increment-quantity.svg"
-                    alt=""
-                >
-            </button>
-
-        </div>
-    
+                    </button>
                 `
 
+                : `
+                    <div class="quantity-controls">
+
+                        <button
+                            type="button"
+                            class="quantity-button"
+                            data-action="decrease"
+                            data-index="${index}"
+                            aria-label="Decrease ${product.name} quantity"
+                        >
+
+                            <img
+                                src="./assets/images/icon-decrement-quantity.svg"
+                                alt=""
+                            >
+
+                        </button>
+
+
+                        <span class="quantity-value">
+                            ${quantity}
+                        </span>
+
+
+                        <button
+                            type="button"
+                            class="quantity-button"
+                            data-action="increase"
+                            data-index="${index}"
+                            aria-label="Increase ${product.name} quantity"
+                        >
+
+                            <img
+                                src="./assets/images/icon-increment-quantity.svg"
+                                alt=""
+                            >
+
+                        </button>
+
+                    </div>
+                `
             }
 
 
@@ -180,7 +180,6 @@ quantity === 0
 }
 
 
-
 function updateQuantity(index, change) {
 
     const currentQuantity = cart[index] || 0;
@@ -198,10 +197,10 @@ function updateQuantity(index, change) {
     }
 
     renderProducts();
-
     renderCart();
 
 }
+
 
 productsContainer.addEventListener("click", function(event) {
 
@@ -219,9 +218,7 @@ productsContainer.addEventListener("click", function(event) {
 
         updateQuantity(index, 1);
 
-    }
-
-    else if (action === "decrease") {
+    } else if (action === "decrease") {
 
         updateQuantity(index, -1);
 
@@ -247,6 +244,7 @@ function getCartProducts() {
 }
 
 
+
 function getCartCount() {
 
     return Object.values(cart).reduce(
@@ -269,6 +267,7 @@ function getCartTotal() {
     );
 
 }
+
 
 
 function renderCart() {
@@ -317,7 +316,7 @@ function renderCart() {
                     </span>
 
                     <span class="cart-item-price">
-                        $${product.price.toFixed(2)}
+                        @ $${product.price.toFixed(2)}
                     </span>
 
                     <span class="cart-item-total">
@@ -335,7 +334,12 @@ function renderCart() {
                 data-remove="${product.id}"
                 aria-label="Remove ${product.name} from cart"
             >
-                ×
+
+                <img
+                    src="./assets/images/icon-remove-item.svg"
+                    alt=""
+                >
+
             </button>
 
         `;
@@ -348,6 +352,7 @@ function renderCart() {
     orderTotal.textContent = `$${getCartTotal().toFixed(2)}`;
 
 }
+
 
 
 cartItemsContainer.addEventListener("click", function(event) {
@@ -363,11 +368,9 @@ cartItemsContainer.addEventListener("click", function(event) {
     delete cart[index];
 
     renderProducts();
-
     renderCart();
 
 });
-
 
 
 confirmButton.addEventListener("click", function() {
@@ -383,7 +386,6 @@ confirmButton.addEventListener("click", function() {
     newOrderButton.focus();
 
 });
-
 
 function renderConfirmation() {
 
@@ -413,8 +415,11 @@ function renderConfirmation() {
                 </p>
 
                 <span class="confirmation-item-quantity">
+
                     ${product.quantity}x
-                    &nbsp;  $${product.price.toFixed(2)}
+
+                    &nbsp; @ $${product.price.toFixed(2)}
+
                 </span>
 
             </div>
@@ -435,14 +440,11 @@ function renderConfirmation() {
 
 }
 
-
-
 newOrderButton.addEventListener("click", function() {
 
     cart = {};
 
     renderProducts();
-
     renderCart();
 
     confirmationDialog.close();
@@ -450,7 +452,5 @@ newOrderButton.addEventListener("click", function() {
     productsContainer.querySelector("button")?.focus();
 
 });
-
-
 
 loadProducts();

@@ -42,6 +42,7 @@ body {
 
 .products-section h1 {
     font-size: 32px;
+    font-weight: 700;
     margin-bottom: 24px;
 }
 
@@ -63,17 +64,20 @@ body {
     width: 100%;
 }
 
-.product-image picture,
-.product-image img {
+.product-image picture {
     display: block;
     width: 100%;
 }
 
 .product-image img {
+    display: block;
+    width: 100%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
+
     border-radius: 8px;
     border: 2px solid transparent;
+
     transition: border-color 0.2s ease;
 }
 
@@ -82,15 +86,16 @@ body {
 }
 
 
-
 .add-cart-button {
     position: relative;
     align-self: center;
 
     margin-top: -20px;
 
-    min-width: 150px;
-    min-height: 42px;
+    min-width: 160px;
+    min-height: 44px;
+
+    padding: 10px 20px;
 
     border: 1px solid var(--secondary-color);
     border-radius: 30px;
@@ -99,28 +104,28 @@ body {
     color: var(--text-color);
 
     font-size: 14px;
-    font-weight: bold;
-
-    cursor: pointer;
+    font-weight: 600;
 
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
 
+    cursor: pointer;
+
     transition: 0.2s ease;
+}
+
+.add-cart-button img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
 }
 
 .add-cart-button:hover {
     color: var(--primary-color);
     border-color: var(--primary-color);
 }
-
-.cart-icon {
-    color: var(--primary-color);
-    font-size: 18px;
-}
-
 
 
 .quantity-controls {
@@ -129,8 +134,8 @@ body {
 
     margin-top: -20px;
 
-    width: 150px;
-    height: 42px;
+    width: 160px;
+    height: 44px;
 
     border-radius: 30px;
     background-color: var(--primary-color);
@@ -150,15 +155,24 @@ body {
     border-radius: 50%;
 
     background: transparent;
-    color: var(--white);
 
-    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
     cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.quantity-controls button img {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
 }
 
 .quantity-controls button:hover {
     background-color: var(--white);
-    color: var(--primary-color);
 }
 
 .quantity-value {
@@ -181,7 +195,7 @@ body {
 }
 
 .product-name {
-    font-size: 15px;
+    font-size: 16px;
     font-weight: bold;
 }
 
@@ -191,18 +205,7 @@ body {
     font-weight: bold;
 }
 
-.add-to-cart img {
-    width: 18px;
-    height: 18px;
-}
 
-.add-to-cart {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    cursor: pointer;
-}
 
 .cart-section {
     align-self: start;
@@ -226,8 +229,15 @@ body {
 }
 
 .empty-cart-icon {
-    font-size: 65px;
-    margin-bottom: 12px;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.empty-cart-icon img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
 }
 
 .empty-cart p {
@@ -235,7 +245,6 @@ body {
     font-size: 14px;
     font-weight: bold;
 }
-
 
 
 .cart-item {
@@ -251,6 +260,7 @@ body {
 
 .cart-item-info {
     min-width: 0;
+    flex: 1;
 }
 
 .cart-item-name {
@@ -261,6 +271,7 @@ body {
 
 .cart-item-details {
     display: flex;
+    flex-wrap: wrap;
     gap: 12px;
     font-size: 13px;
 }
@@ -279,23 +290,34 @@ body {
     color: var(--secondary-color);
 }
 
+
 .remove-button {
     flex-shrink: 0;
 
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
 
     border: 1px solid var(--secondary-color);
     border-radius: 50%;
 
     background: transparent;
-    color: var(--secondary-color);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
     cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.remove-button img {
+    width: 12px;
+    height: 12px;
+    object-fit: contain;
 }
 
 .remove-button:hover {
-    color: var(--text-color);
     border-color: var(--text-color);
 }
 
@@ -317,6 +339,8 @@ body {
     font-size: 24px;
 }
 
+
+
 .carbon-message {
     background-color: var(--background-color);
 
@@ -333,6 +357,7 @@ body {
     margin-right: 6px;
     color: var(--success-color);
 }
+
 
 
 .confirm-button {
@@ -356,6 +381,7 @@ body {
 .confirm-button:hover {
     background-color: var(--primary-hover);
 }
+
 
 button:focus-visible {
     outline: 3px solid #2874d0;
@@ -385,22 +411,20 @@ button:focus-visible {
     padding: 32px;
 }
 
+
 .success-icon {
     width: 44px;
     height: 44px;
 
-    border: 3px solid var(--success-color);
-    border-radius: 50%;
-
-    color: var(--success-color);
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    font-size: 28px;
     margin-bottom: 20px;
 }
+
+.success-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
 
 .confirmation-content h2 {
     font-size: 32px;
@@ -412,18 +436,21 @@ button:focus-visible {
     margin-bottom: 24px;
 }
 
+
 .confirmation-item {
     display: flex;
     align-items: center;
     gap: 12px;
 
     padding: 14px 0;
+
     border-bottom: 1px solid var(--border-color);
 }
 
 .confirmation-item img {
     width: 48px;
     height: 48px;
+
     border-radius: 6px;
     object-fit: cover;
 }
@@ -448,6 +475,8 @@ button:focus-visible {
     font-weight: bold;
 }
 
+
+
 .confirmation-total {
     display: flex;
     justify-content: space-between;
@@ -459,6 +488,7 @@ button:focus-visible {
 .confirmation-total strong {
     font-size: 24px;
 }
+
 
 .hidden {
     display: none !important;
@@ -473,18 +503,18 @@ button:focus-visible {
     }
 
     .products-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 24px;
     }
 
 }
 
 
-
 @media (min-width: 1000px) {
 
     .container {
         grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+
         gap: 32px;
 
         padding: 80px 40px;
@@ -498,6 +528,15 @@ button:focus-visible {
     .cart-section {
         position: sticky;
         top: 32px;
+    }
+
+}
+
+
+@media (min-width: 1400px) {
+
+    .container {
+        padding: 80px 60px;
     }
 
 }
