@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Desserts | Product List</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <section class="products-section">
+
+            <h1>Desserts</h1>
+
+            <div class="products-grid" id="products-container">
+
+
+            </div>
+
+        </section>
+
+
+        <aside class="cart-section">
+
+            <h2>
+                Your Cart
+                (<span id="cart-count">0</span>)
+            </h2>
+
+            <div id="cart-items">
+
+
+            </div>
+
+            <div id="empty-cart" class="empty-cart">
+
+                <div class="empty-cart-icon" aria-hidden="true">
+                    🍰
+                </div>
+
+
+            </div>
+
+            <div id="cart-summary" class="cart-summary hidden">
+
+                <div class="order-total">
+
+                    <span>Order Total</span>
+
+                    <strong id="order-total">$0.00</strong>
+
+                </div>
+
+                <button
+                    id="confirm-order"
+                    class="confirm-button"
+                    type="button"
+                >
+                    Confirm Order
+                </button>
+
+            </div>
+
+        </aside>
+
+    </main>
+
+
+    <dialog id="confirmation-dialog">
+
+        <div class="confirmation-content">
+
+            <div class="success-icon" aria-hidden="true">
+                ✓
+            </div>
+
+            <h2>Order Confirmed</h2>
+
+            <p class="confirmation-subtitle">
+                We hope you enjoy your food!
+            </p>
+
+            <div id="confirmation-items">
+
+
+            </div>
+
+            <div class="confirmation-total">
+
+                <span>Order Total</span>
+
+                <strong id="confirmation-total">$0.00</strong>
+
+            </div>
+
+            <button
+                id="new-order"
+                class="confirm-button"
+                type="button"
+            >
+                Start New Order
+            </button>
+
+        </div>
+
+    </dialog>
+
+</body>
+
+</html>
